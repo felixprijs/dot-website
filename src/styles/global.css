@@ -1,0 +1,375 @@
+/* ============================================================
+   DOT — Dispuut Offshore Technology
+   Design tokens + global styles — v2 (technical identity)
+   ============================================================ */
+
+:root {
+  /* ---- Colour palette ---- */
+  --color-navy:       #0a1628;
+  --color-navy-mid:   #122040;
+  --color-navy-light: #1c3058;
+  --color-blue:       #1a56a0;
+  --color-blue-light: #2a6cc4;
+  --color-accent:     #EAB308;   /* signal yellow — used sparingly */
+  --color-accent-dim: rgba(234,179,8,0.15);
+  --color-white:      #ffffff;
+  --color-off-white:  #f4f6f9;
+  --color-text:       #1c2b3a;
+  --color-text-muted: #5a6a7a;
+  --color-border:     #d6dde6;
+  --color-border-strong: #b8c4d0;
+
+  /* ---- Typography ---- */
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  /* ---- Spacing scale ---- */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.5rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+
+  /* ---- Layout ---- */
+  --max-width:     1200px;
+  --header-height: 72px;
+  --prose-width:   68ch;
+
+  /* ---- Radii ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:   0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:   0 10px 30px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+  --shadow-lift: 0 16px 40px rgba(0,0,0,.14), 0 6px 12px rgba(0,0,0,.08);
+
+  /* ---- Blueprint grid — used only by EngineeringGrid component ---- */
+  --grid-line:    rgba(10,22,40,0.06);   /* main 28px grid lines        */
+  --grid-dot:     rgba(10,22,40,0.10);   /* sub-grid dots (7px spacing)  */
+  --grid-cross:   rgba(10,22,40,0.18);   /* sparse crosshair marks       */
+  --grid-cell:    rgba(10,22,40,0.022);  /* emphasis cell fill           */
+  --grid-bracket: rgba(10,22,40,0.28);   /* inset section brackets       */
+  --grid-size:    28px;
+
+  /* ---- Motion ---- */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* ---- Typography base ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+h4 { font-size: 1.05rem; letter-spacing: -0.01em; }
+
+p { max-width: 72ch; }
+
+/* ---- Monospace accent ---- */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  letter-spacing: 0;
+}
+
+/* ---- Grid anchor sections — background color only; detail applied by EngineeringGrid component ---- */
+.grid-section {
+  background: var(--color-off-white);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Utility classes ---- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.section {
+  padding-block: var(--space-xl);
+  position: relative;
+}
+
+/* Hairline section divider — replaces heavy alternating bg */
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Retain alt-bg variant for pages that need it (education) */
+.section--alt {
+  background: var(--color-off-white);
+}
+
+/* Section label — small mono eyebrow above heading */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  border: none;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.btn--primary {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-blue-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.btn--outline:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* ---- Hero shared ---- */
+.hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-end;
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.hero--tall { min-height: 78vh; }
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform; /* parallax prep */
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10,22,40,0.88) 0%,
+    rgba(10,22,40,0.40) 55%,
+    rgba(10,22,40,0.18) 100%
+  );
+}
+
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-xl) var(--space-md);
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.hero__content h1 {
+  color: var(--color-white);
+  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+/* ---- Forms ---- */
+.form { display: grid; gap: var(--space-sm); }
+.form__field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.form__field label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.form__field input,
+.form__field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form__field input:focus,
+.form__field textarea:focus {
+  outline: none;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(234,179,8,0.2);
+}
+
+.form__field textarea { min-height: 150px; resize: vertical; }
+
+/* ---- Corner marks — technical drawing accent ---- */
+.corner-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  border-radius: inherit;
+}
+
+.corner-marks .cm {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-navy);
+  border-style: solid;
+  opacity: 0.18;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+
+/* Size variant for large sections */
+.corner-marks--lg .cm { width: 18px; height: 18px; }
+
+.cm--tl { top: -1px;    left: -1px;   border-width: 1.5px 0 0 1.5px; }
+.cm--tr { top: -1px;    right: -1px;  border-width: 1.5px 1.5px 0 0; }
+.cm--bl { bottom: -1px; left: -1px;   border-width: 0 0 1.5px 1.5px; }
+.cm--br { bottom: -1px; right: -1px;  border-width: 0 1.5px 1.5px 0; }
+
+/* Parent hover makes corner marks come alive */
+.has-corners {
+  position: relative;
+}
+
+.has-corners:hover .cm {
+  opacity: 0.55;
+  border-color: var(--color-accent);
+}
+
+/* Dark card variant */
+.corner-marks--light .cm { border-color: rgba(255,255,255,0.5); }
+.has-corners:hover .corner-marks--light .cm {
+  opacity: 0.8;
+  border-color: var(--color-accent);
+}
+
+/* ---- Scroll-reveal (set by JS, falls back to visible) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Skip link (accessibility) ---- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ---- Text links ---- */
+.text-link {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+.text-link:hover { color: var(--color-blue-light); }
+
+/* ---- Reduced motion — everything off ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---- Responsive utilities ---- */
+@media (max-width: 768px) {
+  .section { padding-block: var(--space-lg); }
+  .hero { min-height: 50vh; }
+  .hero--tall { min-height: 62vh; }
+}

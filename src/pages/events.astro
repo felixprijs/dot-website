@@ -1,0 +1,365 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { upcomingEvents } from '../data/events';
+---
+
+<Layout
+  title="Events"
+  description="DOT organises Company Days, Company Dinners, and a Study Tour for MSc Offshore & Dredging Engineering students at TU Delft."
+  ogImage="/images/events-hero.jpg"
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Events page hero">
+    <img
+      src="/images/events-hero.jpg"
+      alt="Offshore event"
+      class="hero__bg"
+      id="events-hero-bg"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1>Events</h1>
+    </div>
+  </section>
+
+  <!-- ============ UPCOMING EVENTS ============ -->
+  <section class="section" aria-labelledby="upcoming-heading">
+    <div class="container">
+      <span class="section-label">What's on</span>
+      <h2 id="upcoming-heading">Upcoming events</h2>
+      <div class="event-cards">
+        {upcomingEvents.map(event => (
+          <article class="event-card has-corners reveal">
+            <div class="corner-marks corner-marks--light" aria-hidden="true">
+              <span class="cm cm--tl"></span>
+              <span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span>
+              <span class="cm cm--br"></span>
+            </div>
+            <div class="event-card__image-wrap">
+              <img
+                src={event.image}
+                alt={`${event.title} event`}
+                class="event-card__image"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <div class="event-card__date-badge mono">{event.date}</div>
+            </div>
+            <div class="event-card__body">
+              <h3 class="event-card__title">{event.title}</h3>
+              <p class="event-card__label mono">Participating companies</p>
+              <ul class="event-card__companies">
+                {event.companies.map(c => (
+                  <li class="event-card__company">{c}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVENT INFO BLOCKS ============ -->
+  <section class="section section--alt" aria-labelledby="info-heading">
+    <div class="container">
+      <h2 id="info-heading" class="sr-only">Event types</h2>
+
+      <!-- Company Day — image left, text right -->
+      <div class="event-info reveal">
+        <div class="event-info__media has-corners">
+          <div class="corner-marks corner-marks--lg" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="event-info__img-grid event-info__img-grid--single">
+            <img
+              src="/images/events-info-companyday-1.jpg"
+              alt="Company Day — students with company representatives"
+              class="event-info__img event-info__img--main"
+              width="720"
+              height="480"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="event-info__content">
+          <span class="section-label">Annual event</span>
+          <h3>Company Day</h3>
+          <p>
+            The Company Days offer companies a chance to engage with students through case studies,
+            presentations, and dedicated stands. These activities allow students to interact with
+            employees and learn more about the company.
+          </p>
+        </div>
+      </div>
+
+      <!-- Company Dinner — text left, image right -->
+      <div class="event-info event-info--flip reveal">
+        <div class="event-info__content">
+          <span class="section-label">Annual event</span>
+          <h3>Company Dinner</h3>
+          <p>
+            The company dinner brings together 35 ODE students and three companies. After a case study,
+            each company presents during dinner, allowing students to interact with employees. Companies
+            will receive a table layout and student CVs in advance.
+          </p>
+        </div>
+        <div class="event-info__media has-corners">
+          <div class="corner-marks corner-marks--lg" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="event-info__img-grid event-info__img-grid--single">
+            <img
+              src="/images/events-info-companyday-2.jpg"
+              alt="Company Dinner — students dining with industry professionals"
+              class="event-info__img event-info__img--main"
+              width="720"
+              height="480"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Study Tour — image left, text right -->
+      <div class="event-info reveal">
+        <div class="event-info__media has-corners">
+          <div class="corner-marks corner-marks--lg" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="event-info__img-grid event-info__img-grid--single">
+            <img
+              src="/images/events-studytour.jpg"
+              alt="DOT Study Tour — students visiting an offshore facility"
+              class="event-info__img event-info__img--main"
+              width="720"
+              height="480"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="event-info__content">
+          <span class="section-label">Annual event</span>
+          <h3>Study Tour</h3>
+          <p>
+            Each summer, ODE students and professors join the DOT Study Tour to a unique location in
+            the offshore industry. Companies can host a full day of activities, including case studies
+            and yard tours, providing students with an in-depth view of the international offshore
+            sector. Last year, we visited Brazil!
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>
+
+<style>
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---- Upcoming heading ---- */
+#upcoming-heading { margin-bottom: var(--space-lg); margin-top: 0.4rem; }
+
+/* ---- Event cards ---- */
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+
+.event-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.event-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card__image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.event-card:hover .event-card__image {
+  transform: scale(1.04);
+}
+
+.event-card__date-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background: rgba(10,22,40,0.85);
+  color: var(--color-white);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.04em;
+}
+
+.event-card__body { padding: var(--space-md); }
+
+.event-card__title {
+  margin-bottom: 0.5rem;
+  color: var(--color-navy);
+}
+
+.event-card__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+  max-width: none;
+}
+
+.event-card__companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.event-card__company {
+  background: var(--color-off-white);
+  color: var(--color-text);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+}
+
+/* ---- Event info blocks ---- */
+.event-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.event-info:last-child { border-bottom: none; }
+
+/* Flip variant: swap column order */
+.event-info--flip .event-info__content { order: 1; }
+.event-info--flip .event-info__media   { order: 2; }
+
+/* ---- Media wrapper ---- */
+.event-info__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ---- Image grid inside media ---- */
+.event-info__img-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.event-info__img-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.event-info__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.event-info__img--main {
+  aspect-ratio: 4 / 3;
+  min-height: unset;
+}
+
+.event-info__media:hover .event-info__img {
+  transform: scale(1.03);
+}
+
+/* ---- Content side ---- */
+.event-info__content h3 {
+  margin-bottom: var(--space-sm);
+  margin-top: 0.4rem;
+}
+.event-info__content p { color: var(--color-text-muted); line-height: 1.8; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .event-info {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+  }
+  .event-info--flip .event-info__content { order: 2; }
+  .event-info--flip .event-info__media   { order: 1; }
+  .event-info__img--main { min-height: 240px; }
+}
+</style>
+
+<script>
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReduced && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+const bg = document.getElementById('events-hero-bg') as HTMLElement | null;
+if (bg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        bg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+</script>

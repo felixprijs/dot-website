@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="About"
+  description="Learn about Dispuut Offshore Technology — the student association for MSc Offshore & Dredging Engineering at TU Delft, and meet the DOT Board."
+  ogImage="/images/about-hero.jpg"
+>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="About page hero">
+    <img src="/images/about-hero.jpg" alt="Offshore environment" class="hero__bg"
+         id="about-hero-bg" width="1920" height="1080" fetchpriority="high" />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1>About us</h1>
+    </div>
+  </section>
+
+  <!-- ============ INTRO — centered reading column ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="prose-col reveal">
+        <span class="section-label">Our mission</span>
+        <h2>Dispuut Offshore Technology</h2>
+        <p>
+          DOT, short for 'Dispuut Offshore Technologie', is the student association for the MSc program
+          Offshore and Dredging Engineering at the University of Technology in Delft. Our aim is to broaden
+          the view of our students and form a link between student and industry. We do this by offering
+          various opportunities for students to gain insights into the industry before beginning their
+          careers. We organize company days, company dinners, excursions and a study tour at the end of
+          the year.
+        </p>
+        <a href="/contact" class="btn btn--primary" style="margin-top: var(--space-md);">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE DOT BOARD ============ -->
+  <section class="section section--alt">
+    <div class="container board-section">
+      <div class="board-section__content reveal">
+        <span class="section-label">The team</span>
+        <h2>The Dot Board</h2>
+        <p>
+          Every year, 6 Offshore and Dredging Engineering students dedicate themselves to "Dispuut
+          Offshore Technology" by becoming a board member. Every board member has a specific task that
+          contributes to the main goals that our student association has and is seated for one entire
+          academic year starting from September up until June. Every year we try to improve our
+          association by adding specific yearly goals that are to be achieved that academic year. In
+          this way we aim to be as dynamic as possible, being able to adapt to and anticipate the
+          changing demands of our Offshore and Dredging Engineering students.
+        </p>
+      </div>
+      <div class="board-section__image-wrap has-corners reveal">
+        <div class="corner-marks corner-marks--lg" aria-hidden="true">
+          <span class="cm cm--tl"></span>
+          <span class="cm cm--tr"></span>
+          <span class="cm cm--bl"></span>
+          <span class="cm cm--br"></span>
+        </div>
+        <img
+          src="/images/about-board.jpeg"
+          alt="The DOT Board members"
+          class="board-section__image"
+          width="720"
+          height="540"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+/* ---- Centered reading column ---- */
+.prose-col {
+  max-width: var(--prose-width);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.prose-col h2 { margin-bottom: var(--space-sm); margin-top: 0.4rem; }
+.prose-col p  { color: var(--color-text-muted); line-height: 1.85; font-size: 1.05rem; }
+
+/* ---- Board section ---- */
+.board-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.board-section__content h2 { margin-bottom: var(--space-sm); margin-top: 0.4rem; }
+.board-section__content p  { color: var(--color-text-muted); line-height: 1.8; }
+
+.board-section__image-wrap {
+  overflow: visible; /* allow corner marks */
+}
+
+.board-section__image-wrap .corner-marks--lg {
+  position: absolute;
+  inset: 0;
+}
+
+.board-section__image {
+  border-radius: var(--radius-lg);
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s;
+}
+
+.board-section__image-wrap:hover .board-section__image {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (max-width: 768px) {
+  .board-section { grid-template-columns: 1fr; }
+  .board-section__image-wrap { order: -1; }
+  .board-section__image { height: 280px; }
+}
+</style>
+
+<script>
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReduced && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+const bg = document.getElementById('about-hero-bg') as HTMLElement | null;
+if (bg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(() => { bg.style.transform = `translateY(${window.scrollY * 0.28}px)`; ticking = false; }); ticking = true; }
+  }, { passive: true });
+}
+</script>

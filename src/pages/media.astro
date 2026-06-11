@@ -1,0 +1,241 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Social channel data — confirm handle/URL accuracy against the live site
+const channels = [
+  {
+    platform: 'LinkedIn',
+    handle: 'Dispuut Offshore Technologie',
+    href: 'https://www.linkedin.com/company/dispuut-offshore-technologie',
+    // LinkedIn icon (monochrome, inline SVG)
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+  },
+  {
+    platform: 'Instagram',
+    handle: '@dispuutoffshoretechnologie',
+    href: 'https://www.instagram.com/dispuutoffshoretechnologie/',
+    // Instagram icon
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+  },
+  {
+    platform: 'Facebook',
+    handle: 'DispuutOffshoreTechnologie',
+    href: 'https://www.facebook.com/DispuutOffshoreTechnologie',
+    // Facebook icon
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+  },
+];
+---
+
+<Layout
+  title="Media"
+  description="Follow Dispuut Offshore Technology on LinkedIn, Instagram and Facebook for updates on upcoming events and news."
+  ogImage="/images/media-hero.jpg"
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Media page hero">
+    <img
+      src="/images/media-hero.jpg"
+      alt="DOT students at an event"
+      class="hero__bg"
+      id="media-hero-bg"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1>Media</h1>
+    </div>
+  </section>
+
+  <!-- ============ FOLLOW DOT ============ -->
+  <section class="section media-section">
+    <div class="container">
+      <div class="media-intro reveal">
+        <span class="section-label">Stay connected</span>
+        <h2>Follow DOT</h2>
+        <p>
+          Stay up to date by following DOT on all social media platforms. On these pages, we regularly
+          post updates on upcoming events or other news.
+        </p>
+      </div>
+
+      <div class="channel-cards">
+        {channels.map((ch, i) => (
+          <a
+            href={ch.href}
+            class="channel-card has-corners reveal"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Follow DOT on ${ch.platform}`}
+            style={`--reveal-delay: ${i * 80}ms`}
+          >
+            <div class="corner-marks corner-marks--light" aria-hidden="true">
+              <span class="cm cm--tl"></span>
+              <span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span>
+              <span class="cm cm--br"></span>
+            </div>
+            <!-- accent stripe -->
+            <span class="channel-card__stripe" aria-hidden="true"></span>
+            <div class="channel-card__icon" set:html={ch.icon} />
+            <div class="channel-card__body">
+              <span class="channel-card__platform">{ch.platform}</span>
+              <span class="channel-card__handle mono">{ch.handle}</span>
+            </div>
+            <svg class="channel-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+/* ---- Section background (dark) ---- */
+.media-section {
+  background: var(--color-navy);
+  border-top: none !important; /* override hairline divider — dark bg handles the break */
+}
+
+.media-intro {
+  max-width: var(--prose-width);
+  margin-bottom: var(--space-xl);
+}
+
+.media-intro h2 {
+  color: var(--color-white);
+  margin-bottom: var(--space-sm);
+  margin-top: 0.4rem;
+}
+.media-intro p { color: rgba(255,255,255,0.6); line-height: 1.8; font-size: 1.05rem; }
+
+/* ---- Channel cards grid ---- */
+.channel-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .channel-cards { grid-template-columns: 1fr; max-width: 480px; }
+}
+
+/* ---- Individual channel card ---- */
+.channel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+}
+
+.channel-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(234,179,8,0.3);
+}
+
+/* Yellow accent stripe at card top */
+.channel-card__stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.channel-card:hover .channel-card__stripe { transform: scaleX(1); }
+
+/* ---- Icon ---- */
+.channel-card__icon {
+  color: rgba(255,255,255,0.55);
+  transition: color 0.25s;
+  line-height: 0;
+}
+
+.channel-card:hover .channel-card__icon { color: var(--color-accent); }
+
+/* ---- Body text ---- */
+.channel-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.channel-card__platform {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+}
+
+.channel-card__handle {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.03em;
+}
+
+/* ---- External arrow (bottom-right) ---- */
+.channel-card__arrow {
+  color: rgba(255,255,255,0.25);
+  align-self: flex-end;
+  transition: color 0.25s, transform 0.25s var(--ease-out);
+}
+
+.channel-card:hover .channel-card__arrow {
+  color: var(--color-accent);
+  transform: translate(3px, -3px);
+}
+
+/* ---- Staggered reveal ---- */
+.reveal { transition-delay: var(--reveal-delay, 0ms); }
+</style>
+
+<script>
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReduced && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+const bg = document.getElementById('media-hero-bg') as HTMLElement | null;
+if (bg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        bg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+</script>

@@ -1,0 +1,490 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EngineeringGrid from '../components/EngineeringGrid.astro';
+import { partners } from '../data/partners';
+---
+
+<Layout
+  title="Dispuut Offshore Technology"
+  description="DOT is the student association for the MSc Offshore & Dredging Engineering programme at TU Delft. We organise company days, dinners, excursions and a study tour."
+>
+
+  <!-- ================================================================
+       HERO — clean, no grid. The grid belongs to content sections only.
+  ================================================================ -->
+  <section class="hero hero--tall" aria-label="Homepage hero">
+    <img
+      src="/images/home-hero.jpg"
+      alt="Offshore platform at sea"
+      class="hero__bg"
+      id="hero-bg"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1 class="hero__h1">Dispuut Offshore Technology</h1>
+      <p class="hero__subtitle">
+        <span class="mono">MSc Offshore &amp; Dredging Engineering</span>
+      </p>
+      <div class="hero__actions">
+        <a href="/about"  class="btn btn--primary">About DOT</a>
+        <a href="/events" class="btn btn--outline">Upcoming events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       ABOUT US — white background, clean prose
+  ================================================================ -->
+  <section class="section about-section">
+    <div class="container about-section__inner">
+      <div class="about-section__image-wrap has-corners">
+        <div class="corner-marks corner-marks--lg" aria-hidden="true">
+          <span class="cm cm--tl"></span>
+          <span class="cm cm--tr"></span>
+          <span class="cm cm--bl"></span>
+          <span class="cm cm--br"></span>
+        </div>
+        <img
+          src="/images/home-about.jpeg"
+          alt="DOT students at a company event"
+          class="about-section__image"
+          width="720"
+          height="540"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-section__content reveal">
+        <span class="section-label">Who we are</span>
+        <h2>About us</h2>
+        <p>
+          DOT, short for 'Dispuut Offshore Technologie', is the student association for the MSc program
+          Offshore and Dredging Engineering at the University of Technology in Delft. Our aim is to broaden
+          the view of our students and form a link between student and industry. We do this by offering
+          various opportunities for students to gain insights into the industry before beginning their
+          careers. We organize company days, company dinners, excursions and a study tour at the end
+          of the year.
+        </p>
+        <a href="/contact" class="btn btn--primary" style="margin-top: var(--space-md);">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       WHAT WE DO — anchor section: grid background + all precision details
+  ================================================================ -->
+  <section class="section grid-section what-we-do" aria-labelledby="wwd-heading">
+    <!-- Engineering grid is the base layer: stays behind all content -->
+    <EngineeringGrid />
+
+    <div class="container wwd-inner">
+      <div class="wwd-header reveal">
+        <span class="section-label">What we do</span>
+        <h2 id="wwd-heading">Three ways DOT connects<br>students to industry</h2>
+      </div>
+
+      <div class="wwd-cards">
+
+        <!-- Connect -->
+        <article class="wwd-card has-corners reveal">
+          <div class="corner-marks" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="wwd-card__stripe" aria-hidden="true"></div>
+          <div class="wwd-card__icon-wrap" aria-hidden="true">
+            <!-- lucide: users-round -->
+            <svg class="wwd-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 21a8 8 0 0 0-16 0"/>
+              <circle cx="10" cy="8" r="5"/>
+              <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>
+            </svg>
+          </div>
+          <h3 class="wwd-card__title">Connect</h3>
+          <p class="wwd-card__text">
+            Meet leading offshore companies through company days, dinners, and dedicated networking events.
+          </p>
+        </article>
+
+        <!-- Learn -->
+        <article class="wwd-card has-corners reveal">
+          <div class="corner-marks" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="wwd-card__stripe" aria-hidden="true"></div>
+          <div class="wwd-card__icon-wrap" aria-hidden="true">
+            <!-- lucide: graduation-cap -->
+            <svg class="wwd-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h3 class="wwd-card__title">Learn</h3>
+          <p class="wwd-card__text">
+            Strengthen the master's experience with educational support, course feedback, and close ties between students and staff.
+          </p>
+        </article>
+
+        <!-- Explore -->
+        <article class="wwd-card has-corners reveal">
+          <div class="corner-marks" aria-hidden="true">
+            <span class="cm cm--tl"></span>
+            <span class="cm cm--tr"></span>
+            <span class="cm cm--bl"></span>
+            <span class="cm cm--br"></span>
+          </div>
+          <div class="wwd-card__stripe" aria-hidden="true"></div>
+          <div class="wwd-card__icon-wrap" aria-hidden="true">
+            <!-- lucide: compass -->
+            <svg class="wwd-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <h3 class="wwd-card__title">Explore</h3>
+          <p class="wwd-card__text">
+            Discover the offshore industry first-hand through excursions, study tours, and real-world experiences.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       OUR PARTNERS — second anchor section with grid
+  ================================================================ -->
+  <section class="section grid-section partners-wall" aria-label="Our partners">
+    <EngineeringGrid />
+
+    <div class="container partners-inner">
+      <div class="partners-header reveal">
+        <span class="section-label">Industry ties</span>
+        <h2>Our Partners</h2>
+        <p class="partners-sub">
+          DOT works closely with leading companies in the offshore and dredging industry.
+        </p>
+      </div>
+
+      <!-- Scrolling marquee — derived from the single partners data file -->
+      <div class="logo-marquee" aria-hidden="true">
+        <div class="logo-marquee__track">
+          {partners.filter(p => p.logo).map(p => (
+            <div class="logo-marquee__item">
+              <img src={p.logo} alt={p.name} class="logo-marquee__logo"
+                   loading="lazy" width="140" height="60" />
+            </div>
+          ))}
+          {/* Duplicate for seamless loop */}
+          {partners.filter(p => p.logo).map(p => (
+            <div class="logo-marquee__item" aria-hidden="true">
+              <img src={p.logo} alt="" class="logo-marquee__logo"
+                   loading="lazy" width="140" height="60" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="partners-cta">
+        <a href="/partners" class="btn btn--primary">View all partners</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+/* ================================================================
+   HERO
+================================================================ */
+.hero__h1 {
+  color: var(--color-white);
+  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+  margin-bottom: 0.75rem;
+}
+
+.hero__subtitle {
+  margin-bottom: var(--space-md);
+  color: var(--color-accent);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ================================================================
+   ABOUT SECTION
+================================================================ */
+.about-section__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.about-section__image-wrap {
+  /* overflow: visible so corner marks can extend slightly beyond image edge */
+  overflow: visible;
+}
+
+.about-section__image-wrap .corner-marks--lg {
+  /* this element wraps the image; corner marks sit at its corners */
+  position: absolute;
+  inset: 0;
+}
+
+.about-section__image-wrap > img {
+  border-radius: var(--radius-lg);
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s;
+}
+
+.about-section__image-wrap:hover > img {
+  transform: scale(1.025);
+  box-shadow: var(--shadow-lift);
+}
+
+.about-section__content h2 { margin-bottom: var(--space-sm); }
+.about-section__content p  { color: var(--color-text-muted); line-height: 1.8; }
+
+@media (max-width: 768px) {
+  .about-section__inner { grid-template-columns: 1fr; }
+  .about-section__image-wrap > img { height: 280px; }
+}
+
+/* ================================================================
+   WHAT WE DO
+================================================================ */
+.what-we-do {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Make content sit above the grid (z-index) */
+.wwd-inner { position: relative; z-index: 1; }
+
+.wwd-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.wwd-header h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+  margin-top: 0.4rem;
+}
+
+/* ---- Cards ---- */
+.wwd-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .wwd-cards { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+}
+
+.wwd-card {
+  position: relative;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-border);
+  overflow: hidden;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow top-edge accent stripe — dim at rest, full-saturation on hover */
+.wwd-card__stripe {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--color-accent);
+  opacity: 0.28;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.wwd-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--color-border-strong);
+}
+
+.wwd-card:hover .wwd-card__stripe { opacity: 1; }
+
+/* Icon container */
+.wwd-card__icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-off-white);
+  border: 1.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+  transition: background 0.25s, border-color 0.25s;
+  flex-shrink: 0;
+}
+
+.wwd-card:hover .wwd-card__icon-wrap {
+  background: rgba(234,179,8,0.12);
+  border-color: rgba(234,179,8,0.5);
+}
+
+.wwd-card__icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-muted);
+  transition: color 0.25s;
+}
+
+.wwd-card:hover .wwd-card__icon { color: var(--color-accent); }
+
+.wwd-card__title {
+  font-size: 1.2rem;
+  margin-bottom: 0.55rem;
+  color: var(--color-navy);
+}
+
+.wwd-card__text {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  max-width: none;
+}
+
+/* ================================================================
+   PARTNERS MARQUEE
+================================================================ */
+.partners-wall {
+  border-top: 1px solid var(--color-border);
+}
+
+.partners-inner { position: relative; z-index: 1; }
+
+.partners-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.partners-header h2 { margin-top: 0.4rem; margin-bottom: 0.5rem; }
+
+.partners-sub {
+  color: var(--color-text-muted);
+  margin-inline: auto;
+}
+
+.partners-cta { text-align: center; margin-top: var(--space-lg); }
+
+/* ---- Marquee ---- */
+.logo-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.logo-marquee__track {
+  display: flex;
+  gap: var(--space-md);
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee__track { animation: none; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.logo-marquee__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 140px;
+  height: 80px;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.logo-marquee__logo {
+  max-width: 100%;
+  max-height: 46px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: filter 0.3s, opacity 0.3s;
+}
+
+.logo-marquee__item:hover .logo-marquee__logo {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+</style>
+
+<script>
+// ---- Hero parallax (subtle, restrained) ----
+const heroBg = document.getElementById('hero-bg') as HTMLElement | null;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroBg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        heroBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// ---- Scroll-reveal: fade + rise on first intersection ----
+if (!prefersReduced && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+</script>

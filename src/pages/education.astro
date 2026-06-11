@@ -1,0 +1,503 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Education"
+  description="Learn about the MSc Offshore & Dredging Engineering programme at TU Delft — courses, thesis, course evaluation, admission, and international opportunities."
+  ogImage="/images/education-hero.jpg"
+>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Education page hero">
+    <img src="/images/education-hero.jpg" alt="Offshore engineering environment"
+         class="hero__bg" id="edu-hero-bg" width="1920" height="1080" fetchpriority="high" />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1>Education</h1>
+    </div>
+  </section>
+
+  <!-- ============ BODY: prose + sticky TOC ============ -->
+  <div class="edu-layout container">
+
+    <!-- Right-column sticky TOC (desktop) -->
+    <aside class="edu-toc" aria-label="Table of contents">
+      <p class="edu-toc__label mono">Contents</p>
+      <nav>
+        <ul class="edu-toc__list">
+          <li><a href="#master"        class="edu-toc__link">Master ODE</a></li>
+          <li><a href="#courses"       class="edu-toc__link">Courses</a></li>
+          <li><a href="#thesis"        class="edu-toc__link">MSc Thesis</a></li>
+          <li><a href="#evaluation"    class="edu-toc__link">Course Evaluation</a></li>
+          <li><a href="#admission"     class="edu-toc__link">Admission</a></li>
+          <li><a href="#international" class="edu-toc__link">International</a></li>
+          <li><a href="#director"      class="edu-toc__link">Director of Studies</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Prose column -->
+    <div class="edu-prose">
+
+      <!-- ---- Master ODE ---- -->
+      <section class="edu-section section" id="master">
+        <span class="section-label">Programme overview</span>
+        <h2>Master Offshore and Dredging Engineering</h2>
+        <p>
+          More than two-thirds of the earth's surface is covered by water. The potential of the ocean is
+          enormous: Renewable energy, Marine minerals and Sustainable nutrition. While indispensable to
+          empower our future societies, the utilization of these resources requires engineers with
+          top-level technical knowledge. At the same time, we carry the responsibility to use the ocean
+          in synergy with the environment and to prevent irreversible and excessive impact on the
+          ecosystem.
+        </p>
+        <p>
+          As a student in the MSc Offshore &amp; Dredging Engineering (ODE), you will receive high level
+          training on the fundamental physical principles for engineering in the ocean environment such
+          as: Hydrodynamics, Structural mechanics and Soil mechanics. You will learn to ask the right
+          question to find the best technical solutions.
+        </p>
+      </section>
+
+      <!-- ---- Courses ---- -->
+      <section class="edu-section section section--alt" id="courses">
+        <span class="section-label">Curriculum</span>
+        <h2>Courses</h2>
+        <p>
+          The first year of the Master Program consists of Obligatory Courses (60 ECTS). During the
+          second year of the program you will have the possibility to choose electives (15 ECTS). This
+          can either be Courses, an Internship or a Multi-Disciplinary Project.
+        </p>
+
+        <h3>First year program:</h3>
+
+        <div class="quarters-grid">
+          <div class="quarter-card has-corners">
+            <div class="corner-marks" aria-hidden="true">
+              <span class="cm cm--tl"></span><span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span><span class="cm cm--br"></span>
+            </div>
+            <h4 class="quarter-card__label">
+              <span class="mono quarter-num">Q1</span> 1st Quarter
+            </h4>
+            <ul class="course-list">
+              <li>
+                <span class="course-code mono">OE44170</span>
+                Offshore Renewables Technologies
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44205</span>
+                Offshore Geotechnical Engineering
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44150</span>
+                Marine Hydromechanics
+                <span class="ects mono">5 ECTS</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="quarter-card has-corners">
+            <div class="corner-marks" aria-hidden="true">
+              <span class="cm cm--tl"></span><span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span><span class="cm cm--br"></span>
+            </div>
+            <h4 class="quarter-card__label">
+              <span class="mono quarter-num">Q2</span> 2nd Quarter
+            </h4>
+            <ul class="course-list">
+              <li>
+                <span class="course-code mono">MT44021</span>
+                Motions and Loadings in Offshore Structures in Waves
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44175</span>
+                Structural Mechanics of Offshore Structures
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44180</span>
+                Seabed Preparations and Installation Process
+                <span class="ects mono">5 ECTS</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- "3th Quarter" is the exact text from the live site — kept verbatim -->
+          <div class="quarter-card has-corners">
+            <div class="corner-marks" aria-hidden="true">
+              <span class="cm cm--tl"></span><span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span><span class="cm cm--br"></span>
+            </div>
+            <h4 class="quarter-card__label">
+              <span class="mono quarter-num">Q3</span> 3th Quarter{/* TODO: confirm with board */}
+            </h4>
+            <ul class="course-list">
+              <li>
+                <span class="course-code mono">OE44200</span>
+                Offshore Development Project
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44085</span>
+                Fatigue in Offshore Structures
+                <span class="ects mono">5 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44210</span>
+                Offshore Design Project
+                <span class="ects mono">5 ECTS</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="quarter-card has-corners">
+            <div class="corner-marks" aria-hidden="true">
+              <span class="cm cm--tl"></span><span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span><span class="cm cm--br"></span>
+            </div>
+            <h4 class="quarter-card__label">
+              <span class="mono quarter-num">Q4</span> 4th Quarter
+            </h4>
+            <ul class="course-list">
+              <li>
+                <span class="course-code mono">OE44185</span>
+                Numerical Methods for Offshore and Dredging Engineering
+                <span class="ects mono">7 ECTS</span>
+              </li>
+              <li>
+                <span class="course-code mono">OE44190</span>
+                Offshore Research Project
+                <span class="ects mono">7 ECTS</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="courses-note">
+          Throughout the first year, you will also engage in self-reflection as an offshore engineer
+          (1 ECTS). For a more detailed description of the program and courses, we refer to the{' '}
+          <a href="https://studiegids.tudelft.nl/a101_displayCourse.do?course_id=65717"
+             class="text-link" target="_blank" rel="noopener noreferrer">Study Guide</a>.
+        </p>
+      </section>
+
+      <!-- ---- MSC Thesis ---- -->
+      <section class="edu-section section" id="thesis">
+        <span class="section-label">Research</span>
+        <h2>MSc Thesis</h2>
+        <p>
+          The MSc Thesis consists of the Literature Review and the Graduation Project. The Literature
+          Review concerns a problem in the domain of Offshore &amp; Dredging Engineering that is analysed
+          thoroughly to define a relevant research question. During the Graduation Project, the research
+          question is investigated by means of an applicable methodology, such as numerical or physical
+          experiments. Most graduation projects are accommodated by a company.
+        </p>
+      </section>
+
+      <!-- ---- Course evaluation ---- -->
+      <section class="edu-section section section--alt" id="evaluation">
+        <span class="section-label">Student voice</span>
+        <h2>Course Evaluation</h2>
+        <p>
+          The <em>Student Response Team</em> of ODE is responsible for the course evaluations. This team
+          consists of Four Students with one representative of DOT. By doing Mid-Term Feedback Surveys
+          students can give their opinion, which gives them the opportunity to improve the courses they
+          are currently following. The Student Response Team represents all the students of ODE in the
+          Board of Studies.
+        </p>
+        <p>
+          Do you want to be part of the Student Response Team of ODE or do you have any thoughts on
+          improving courses or suggestions which need to be discussed at the Board of Studies, please
+          send an email to <a href="mailto:dot@tudelft.nl" class="text-link">dot@tudelft.nl</a>.
+        </p>
+      </section>
+
+      <!-- ---- Admission — heading kept verbatim including the typo ---- -->
+      <section class="edu-section section" id="admission">
+        <!-- "admission, aplication and bridging" — exact heading from live site, kept verbatim -->
+        <h2>Admission, Aplication and Bridging</h2>{/* TODO: confirm with board */}
+        <p>
+          For detailed information about the Admission and Application to the master we refer to{' '}
+          <a href="https://www.tudelft.nl/onderwijs/opleidingen/masters/ode/msc-offshore-dredging-engineering/admission-application"
+             class="text-link" target="_blank" rel="noopener noreferrer">
+            MSc Offshore and Dredging Engineering - TU Delft
+          </a>. If you have any questions about the bridging possibilities reach out to:{' '}
+          <a href="mailto:schakel-3me@tudelft.nl" class="text-link">schakel-3me@tudelft.nl</a>.
+        </p>
+      </section>
+
+      <!-- ---- International opportunities ---- -->
+      <section class="edu-section section section--alt" id="international">
+        <span class="section-label">Global reach</span>
+        <h2>International Opportunities</h2>
+        <p>
+          The MSc Offshore and Dredging Engineering programme offers several opportunities for students
+          to study abroad. These include opportunities to do internships, to follow courses as an exchange
+          student, or to do an MSc thesis project with an international industrial partner.
+        </p>
+        <p>
+          After the MSc programme the international possibilities are very present. With offshore
+          structures in 23 different seas, gulfs and oceans, and offshore financial centres in 98
+          countries, the industry is very much global. Graduates of this programme are found around the
+          world, from India, Mumbai to Australia, Brisbane and Singapore, to name a few.
+        </p>
+      </section>
+
+      <!-- ---- Director of studies ---- -->
+      <section class="edu-section section" id="director">
+        <h2>Director of Studies</h2>
+        <p>
+          For information about the Curriculum, Admission, International Students and other
+          education-related question contact the Director of Studies: Pim van der Male at{' '}
+          <a href="mailto:MSc-ODE@tudelft.nl" class="text-link">MSc-ODE@tudelft.nl</a>.
+        </p>
+      </section>
+
+    </div><!-- /edu-prose -->
+  </div><!-- /edu-layout -->
+
+</Layout>
+
+<style>
+/* ================================================================
+   Two-column layout: sticky TOC right, prose left
+================================================================ */
+.edu-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  grid-template-areas: "prose toc";
+  gap: var(--space-xl);
+  align-items: start;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+
+/* Prose fills left column */
+.edu-prose { grid-area: prose; }
+
+/* TOC: right column, sticky */
+.edu-toc {
+  grid-area: toc;
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-md));
+  padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+  border-left: 1.5px solid var(--color-border);
+}
+
+.edu-toc__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+  display: block;
+  max-width: none;
+}
+
+.edu-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.edu-toc__link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color 0.15s, background 0.15s;
+  line-height: 1.4;
+}
+
+.edu-toc__link:hover {
+  color: var(--color-navy);
+  background: var(--color-off-white);
+}
+
+.edu-toc__link.is-active {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+/* On mobile / narrow, TOC goes above prose as a horizontal scroll or hidden */
+@media (max-width: 900px) {
+  .edu-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "toc" "prose";
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .edu-toc {
+    position: static;
+    border-left: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-off-white);
+  }
+
+  .edu-toc__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .edu-toc__link {
+    padding: 0.3rem 0.75rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ================================================================
+   Edu sections — remove default alternating margin, use hairline dividers
+================================================================ */
+.edu-section {
+  padding-inline: 0;
+}
+
+/* First section gets no top border */
+.edu-section:first-child { border-top: none; }
+
+.edu-section h2 { margin-bottom: var(--space-sm); margin-top: 0.4rem; }
+.edu-section h3 {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+  color: var(--color-blue);
+  letter-spacing: -0.01em;
+}
+.edu-section p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: var(--space-sm);
+  max-width: 68ch;
+}
+
+/* ================================================================
+   Quarter cards — 2×2 grid, engineering-coded
+================================================================ */
+.quarters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-block: var(--space-md);
+}
+
+@media (max-width: 580px) {
+  .quarters-grid { grid-template-columns: 1fr; }
+}
+
+.quarter-card {
+  position: relative;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.quarter-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.quarter-card__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
+.quarter-num {
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  background: rgba(234,179,8,0.12);
+  border: 1px solid rgba(234,179,8,0.3);
+  padding: 0.15em 0.45em;
+  border-radius: 3px;
+}
+
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.course-list li {
+  font-size: 0.85rem;
+  color: var(--color-text);
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.course-code {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.ects {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+}
+
+.courses-note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}
+</style>
+
+<script>
+// ---- Hero parallax ----
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bg = document.getElementById('edu-hero-bg') as HTMLElement | null;
+if (bg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(() => { bg.style.transform = `translateY(${window.scrollY * 0.28}px)`; ticking = false; }); ticking = true; }
+  }, { passive: true });
+}
+
+// ---- Sticky TOC active-link highlight ----
+if ('IntersectionObserver' in window) {
+  const sections = document.querySelectorAll('.edu-section[id]');
+  const links = document.querySelectorAll('.edu-toc__link');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const link = document.querySelector(`.edu-toc__link[href="#${e.target.id}"]`);
+      if (link) link.classList.toggle('is-active', e.isIntersecting);
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+}
+</script>

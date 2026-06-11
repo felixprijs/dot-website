@@ -1,0 +1,167 @@
+---
+/**
+ * EngineeringGrid — technical drawing base layer for anchor sections.
+ *
+ * Layers, bottom to top:
+ *  1. CSS: 28px main grid lines (very faint)
+ *  2. CSS: 7px dot sub-grid (finer than lines, even fainter)
+ *  3. SVG: sparse crosshair marks at exact grid intersections
+ *  4. SVG: 4–5 emphasized cells (2% darker fill)
+ *  5. CSS: inset section corner brackets (2 grid cells from edge)
+ *  6. CSS: edge fade mask (grid lives inside the section, not against its walls)
+ *
+ * Usage: first child of a `.grid-section` (position:relative, overflow:hidden).
+ */
+
+// Unique per-instance ID so multiple sections don't share pattern elements
+const uid = `eg${Math.random().toString(36).slice(2, 7)}`;
+const xhairId = `xh-${uid}`;
+---
+
+<!-- Grid background: main lines + dot sub-grid -->
+<div class="eg-bg" aria-hidden="true">
+
+  <!-- SVG precision layer: crosshairs + emphasis cells -->
+  <!--
+    SVG has no viewBox — coordinate system = CSS pixels of the parent.
+    patternUnits="userSpaceOnUse" means pattern coords are also CSS pixels,
+    so crosshairs placed at multiples of 28px land exactly on grid intersections.
+  -->
+  <svg class="eg-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!--
+        Crosshair tile: 224×224px = 8×8 grid cells
+        Crosshair centre: (112,112) = (4×28, 4×28) — exact grid intersection
+        Arms: 6px total (±3px), 1px stroke
+        Result: one crosshair every 8 cells — sparse, not mechanical
+      -->
+      <pattern id={xhairId} x="0" y="0" width="224" height="224" patternUnits="userSpaceOnUse">
+        <line x1="112" y1="109" x2="112" y2="115" class="eg-xline"/>
+        <line x1="109" y1="112" x2="115" y2="112" class="eg-xline"/>
+      </pattern>
+    </defs>
+
+    <!-- Crosshairs: faint, covers entire section -->
+    <rect width="100%" height="100%" fill={`url(#${xhairId})`} class="eg-xhair-fill"/>
+
+    <!--
+      Emphasized cells — 28×28 cells at specific grid intersections.
+      Positions chosen to be scattered, not row-aligned.
+      All coordinates are multiples of 28.
+    -->
+    <rect x="112"  y="56"  width="28" height="28" class="eg-cell"/>
+    <rect x="448"  y="112" width="28" height="28" class="eg-cell"/>
+    <rect x="756"  y="28"  width="28" height="28" class="eg-cell"/>
+    <rect x="980"  y="140" width="28" height="28" class="eg-cell"/>
+    <rect x="308"  y="168" width="28" height="28" class="eg-cell"/>
+  </svg>
+
+  <!-- Inset section corner brackets: 2 grid cells (56px) from each edge -->
+  <span class="eg-corner eg-corner--tl" aria-hidden="true"></span>
+  <span class="eg-corner eg-corner--tr" aria-hidden="true"></span>
+  <span class="eg-corner eg-corner--bl" aria-hidden="true"></span>
+  <span class="eg-corner eg-corner--br" aria-hidden="true"></span>
+
+</div>
+
+<style>
+/*
+  .eg-bg: the full overlay.
+  Positioned to fill the parent section completely.
+  Contains:
+    - The grid background (CSS background-image layers)
+    - The SVG detail layer
+    - The corner brackets
+    - The edge fade mask (via mask-image on this element)
+*/
+.eg-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  /*
+    Layer 1 — main 28px grid lines
+    Layer 2 — 7px dot sub-grid (one dot every 7px ≈ 4 dots per grid cell)
+              Dots at 7px intervals; the ones at 0 and 28 coincide with grid lines and disappear.
+              Remaining visible dots: 7, 14, 21 px inside each cell — measured subdivision marks.
+  */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(circle, var(--grid-dot) 0.5px, transparent 0.5px);
+  background-size:
+    28px 28px,
+    28px 28px,
+    7px 7px;
+
+  /*
+    Edge fade: the grid lives inside the section, not against its walls.
+    Left/right fade is stronger (full-width sections have prominent edges).
+    Top/bottom fade is gentler (sections are bounded by content height).
+    mask-composite: intersect = both fades applied simultaneously.
+  */
+  --fade-h: linear-gradient(to right,  transparent 0%, black 7%, black 93%, transparent 100%);
+  --fade-v: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: var(--fade-h), var(--fade-v);
+  mask-composite: intersect;
+  -webkit-mask-image: var(--fade-h), var(--fade-v);
+  -webkit-mask-composite: destination-in;
+}
+
+/* SVG: fills the overlay, sits above CSS background */
+.eg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Crosshair lines — navy, very faint */
+.eg-xline {
+  stroke: var(--grid-cross);
+  stroke-width: 1;
+  stroke-linecap: square;
+}
+
+/* Crosshair pattern fill: no base fill, just the strokes */
+.eg-xhair-fill {
+  fill: none; /* the pattern itself provides the strokes */
+}
+
+/* Emphasized cells: 2% darker fill, no stroke */
+.eg-cell {
+  fill: var(--grid-cell);
+  stroke: none;
+}
+
+/* ---- Inset corner brackets ---- */
+/*
+  Inset 56px (= 2 grid cells) from each section edge.
+  14×14px L-shape, 1px stroke.
+  These frame the content area, distinct from card corner marks (which sit on card edges).
+*/
+.eg-corner {
+  position: absolute;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-color: var(--grid-bracket);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.eg-corner--tl { top: 56px;    left: 56px;   border-width: 1px 0 0 1px; }
+.eg-corner--tr { top: 56px;    right: 56px;  border-width: 1px 1px 0 0; }
+.eg-corner--bl { bottom: 56px; left: 56px;   border-width: 0 0 1px 1px; }
+.eg-corner--br { bottom: 56px; right: 56px;  border-width: 0 1px 1px 0; }
+
+/* Responsive: tighten inset on narrow viewports */
+@media (max-width: 600px) {
+  .eg-corner--tl { top: 28px;    left: 28px;   }
+  .eg-corner--tr { top: 28px;    right: 28px;  }
+  .eg-corner--bl { bottom: 28px; left: 28px;   }
+  .eg-corner--br { bottom: 28px; right: 28px;  }
+}
+</style>

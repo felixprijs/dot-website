@@ -1,0 +1,267 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { partners } from '../data/partners';
+import EngineeringGrid from '../components/EngineeringGrid.astro';
+---
+
+<Layout
+  title="Partners"
+  description="Meet the industry partners of Dispuut Offshore Technology — leading offshore, dredging, and maritime companies supporting DOT students."
+  ogImage="/images/partners-hero.jpeg"
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Partners page hero">
+    <img
+      src="/images/partners-hero.jpeg"
+      alt="Offshore industry landscape"
+      class="hero__bg"
+      id="partners-hero-bg"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1>Partners</h1>
+    </div>
+  </section>
+
+  <!-- ============ PARTNER GRID ============ -->
+  <section class="section" aria-labelledby="partners-heading" id="partners-grid">
+    <div class="container">
+      <div class="partners-intro reveal">
+        <span class="section-label">Industry network</span>
+        <h2 id="partners-heading">Our Partners</h2>
+      </div>
+
+      <div class="partners-grid">
+        {partners.map((partner, i) => (
+          <article class="partner-card has-corners reveal" style={`--reveal-delay: ${(i % 4) * 60}ms`}>
+            <div class="corner-marks" aria-hidden="true">
+              <span class="cm cm--tl"></span>
+              <span class="cm cm--tr"></span>
+              <span class="cm cm--bl"></span>
+              <span class="cm cm--br"></span>
+            </div>
+            <div class="partner-card__logo-wrap">
+              {partner.logo ? (
+                /* <!-- verify against live site --> */
+                <img
+                  src={partner.logo}
+                  alt={`${partner.name} logo`}
+                  class="partner-card__logo"
+                  width="180"
+                  height="72"
+                  loading="lazy"
+                />
+              ) : (
+                /* <!-- verify against live site — no isolated logo asset found --> */
+                <div class="partner-card__logo-placeholder" aria-label={partner.name}>
+                  {partner.name.slice(0, 2).toUpperCase()}
+                </div>
+              )}
+            </div>
+            <div class="partner-card__content">
+              <h3 class="partner-card__name">{partner.name}</h3>
+              <p class="partner-card__desc">{partner.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <!-- ============ BECOME A PARTNER CTA ============ -->
+  <section class="section grid-section partner-cta" aria-labelledby="cta-heading">
+    <EngineeringGrid />
+    <div class="container partner-cta__inner">
+      <div class="partner-cta__card has-corners reveal">
+        <div class="corner-marks corner-marks--lg" aria-hidden="true">
+          <span class="cm cm--tl"></span>
+          <span class="cm cm--tr"></span>
+          <span class="cm cm--bl"></span>
+          <span class="cm cm--br"></span>
+        </div>
+        <span class="section-label">Get involved</span>
+        <h2 id="cta-heading">Interested in Becoming a Partner?</h2>
+        <p>
+          We'd love to hear from companies interested in supporting the next generation of offshore engineers.
+        </p>
+        <a href="/contact" class="btn btn--primary" style="margin-top: var(--space-md);">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.partners-intro { margin-bottom: var(--space-lg); }
+.partners-intro h2 { margin-top: 0.4rem; }
+
+/* ---- Partners grid ---- */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+@media (max-width: 600px) {
+  .partners-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Partner card ---- */
+.partner-card {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.25s;
+}
+
+.partner-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+}
+
+/* ---- Logo container ---- */
+.partner-card__logo-wrap {
+  flex-shrink: 0;
+  width: 96px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-off-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  padding: 0.5rem;
+  transition: background 0.25s;
+}
+
+.partner-card:hover .partner-card__logo-wrap {
+  background: #fff;
+  border-color: var(--color-border-strong);
+}
+
+/* Grayscale by default → full color on hover */
+.partner-card__logo {
+  max-width: 100%;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.65);
+  transition: filter 0.3s var(--ease-out);
+}
+
+.partner-card:hover .partner-card__logo {
+  filter: grayscale(0) opacity(1);
+}
+
+/* Fallback for partners without isolated logo */
+.partner-card__logo-placeholder {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ---- Text content ---- */
+.partner-card__content { flex: 1; min-width: 0; }
+
+.partner-card__name {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+}
+
+.partner-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: none;
+}
+
+/* ---- Staggered reveal ---- */
+.reveal { transition-delay: var(--reveal-delay, 0ms); }
+
+/* ---- Become a Partner CTA ---- */
+.partner-cta {
+  border-top: 1px solid var(--color-border);
+}
+
+.partner-cta__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.partner-cta__card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-2xl);
+  text-align: center;
+  max-width: 640px;
+  box-shadow: var(--shadow-md);
+}
+
+.partner-cta__card h2 {
+  margin-top: 0.4rem;
+  margin-bottom: var(--space-sm);
+}
+
+.partner-cta__card p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .partner-cta__card { padding: var(--space-lg) var(--space-md); }
+}
+
+@media (max-width: 480px) {
+  .partner-card { flex-direction: column; }
+  .partner-card__logo-wrap { width: 80px; height: 54px; }
+}
+</style>
+
+<script>
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReduced && 'IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+const bg = document.getElementById('partners-hero-bg') as HTMLElement | null;
+if (bg && !prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        bg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+</script>
